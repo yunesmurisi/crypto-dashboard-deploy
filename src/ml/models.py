@@ -91,7 +91,7 @@ def cross_validate_model(model_type: str, X: np.ndarray, y: np.ndarray, n_splits
 def train_and_predict(_df_hash: str, df_serialized: str, symbol: str) -> Dict:
     import json
     from io import StringIO
-    df = pd.read_json(StringIO(df_serialized))
+    df = pd.read_json(StringIO(df_serialized), orient="split")
 
     X, y, _ = prepare_training_data(df, horizon=5)
     if len(X) < 100:
